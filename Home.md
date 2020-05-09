@@ -8,7 +8,7 @@ GUI displaying sensor values can be run up with "python3 gh_io_dispatcher.py"
 ## SW Architectural Overview
 Top level SW Architecture shown below.
 
-![Image of Greenhouse System Architecture](doc/Greenhouse%20Application%20Architecture.png)
+![Image of Greenhouse System Architecture](https://github.com/amj-git/greenhouse/blob/master/doc/Greenhouse%20Application%20Architecture.png)
 
 ## Widgets
 Kivy Widgets used in app
