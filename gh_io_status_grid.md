@@ -18,6 +18,6 @@ process_data, passing the received data object.
 
 The LED flashes once with each received data for a particular parameter.
 
-See commments in [gh_io_status_grid.py](https://github.com/amj-git/greenhouse/blob/master/gh_io_status_grid.py)
+See [gh_io_status_grid.py](https://github.com/amj-git/greenhouse/blob/master/gh_io_status_grid.py)
 
 ![gh_io_status_grid1.png](https://github.com/amj-git/greenhouse/blob/master/doc/gh_io_status_grid1.png)
