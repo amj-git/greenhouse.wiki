@@ -1,4 +1,3 @@
-# gh_io_status_grid
 This is a Widget for displaying the last received data from the various threads.
 
 It accepts an all-output-descriptions data structure.  This can be obtained
