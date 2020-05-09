@@ -24,20 +24,24 @@ The gh_io process contains the following threads:-
 * IO threads.  These do IO operations periodically.  There is generally one of these per sensor.  Each thread can output multiple output parameters on each heartbeat.  The threads run asynchronously.
 * gh_io main loop.  This picks up the outputs from the threads and processes it.
 
-IO threads are interfaced to the main loop via the queue local_io_q
-A local copy of the last "N" parameter outputs is kept in the "IO Buffer".  It is written only by the main loop and read only by the IO threads.  A lock is used to protect the data during read/write.
+IO threads are interfaced to the main loop via the internal queue local_io_q
+
+A local copy of the last "N" parameter outputs is kept in the "IO Buffer".  It is written only by the main loop and read only by the IO threads.  A lock is used to protect the data during read/write.  This allows any thread to read the recent outputs from any other thread.  This is to allow implementation of controllers - e.g. a thread can control a window or sprinkler based on the status of temperature and moisture sensors.
+
+"IO params" is a conceptual store of runtime-changeable parameters that affect the threads.  _This is not implemented yet_, and may change to another mechanism.
 
 ### gh_main process
+gh_main starts up as a kivy app.  This app creates a gh_io_dispatcher object, which inherits from (and starts) a gh_db object.
 
-gh_main starts up as a kivy app
-This app creates a gh_io_dispatcher object, which inherits from (and starts) a gh_db object.
+gh_db is called so as one of it's jobs is saving data to a file ("database") for record keeping.  It also provides an interface to the file to allow previous records to be read.  gh_db logs new data in the database and passes it on to the app.  _Note the database functionality is not yet implemented_.
+
 gh_io_dispatcher runs a kivy clock which periodically polls the queue gh_ev_q for events from the IO.  This dispatches events which can be picked up by the rest of the GUI.
+
 The gh_ev_q is filled by the thread gh_mon, which is launched by gh_db.  gh_mon continually monitors the queue io_q for events, and passes them to gh_ev_q.  io_q is created by the gh_db object.
 gh_db creates the gh_io process, and passes it the io_q, on which it places it's output events.
 gh_io is controlled via the pipe io_ctrl.  This bi-directional pipe allows communication with the gh_io main loop to query and change info about the io threads.
+
 The system is shut down by sending a message in io_ctrl.
-
-
 
 ## Widgets
 Kivy Widgets used in app
