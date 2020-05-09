@@ -4,7 +4,7 @@ Greenhouse temperature logger and control system.  Kivy GUI.  For Raspberry Pi H
 Early Work-In-Progress.  Basic structures in place.
 GUI displaying sensor values can be run up with "python3 gh_io_dispatcher.py"
 
-#Software
+# Software
 
 ## SW Architectural Overview
 
@@ -18,7 +18,7 @@ There are two processes:-
 
 The processes were split instead of using threads to attempt to reduce interference between the GUI and HW access.  The split processes also potentially allow the app to be split into a client/server structure in future.
 
-###gh_io process
+### gh_io process
 
 The gh_io process contains the following threads:-
 * IO threads.  These do IO operations periodically.  There is generally one of these per sensor.  Each thread can output multiple output parameters on each heartbeat.  The threads run asynchronously.
@@ -27,7 +27,7 @@ The gh_io process contains the following threads:-
 IO threads are interfaced to the main loop via the queue local_io_q
 A local copy of the last "N" parameter outputs is kept in the "IO Buffer".  It is written only by the main loop and read only by the IO threads.  A lock is used to protect the data during read/write.
 
-###gh_main process
+### gh_main process
 
 gh_main starts up as a kivy app
 This app creates a gh_io_dispatcher object, which inherits from (and starts) a gh_db object.
