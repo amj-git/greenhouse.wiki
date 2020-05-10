@@ -20,4 +20,6 @@ The LED flashes once with each received data for a particular parameter.
 
 See [gh_io_status_grid.py](https://github.com/amj-git/greenhouse/blob/master/gh_io_status_grid.py)
 
+Example running in windows with simulated data:-
+
 ![gh_io_dispatcher1.gif](https://github.com/amj-git/greenhouse/blob/master/doc/gh_io_dispatcher1.gif)
