@@ -45,6 +45,14 @@ gh_io is controlled via the pipe io_ctrl.  This bi-directional pipe allows commu
 
 The system is shut down by sending a message in io_ctrl.
 
+### Latencies
+
+The IO Threads run with a particular periodicity and should be pretty accurate.
+The gh_io main loop is tight, unless it has processing to do for io_ctrl commands.  This will cause a delay before the data is transfered to io_q.
+The gh_mon thread is tight.
+The gh_io_dispatcher clock is defined in that file e.g. 200ms.  If this clock is slow, it will delay receiving events until the next clock, then a batch of them will come in at once.
+None of this should be a big deal for thermal systems with slow time constants.
+
 ## Widgets
 Kivy Widgets used in app
 
