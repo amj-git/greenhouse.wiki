@@ -4,6 +4,8 @@ Greenhouse temperature logger and control system.  Kivy GUI.  For Raspberry Pi H
 Early Work-In-Progress.  Basic structures in place.
 GUI displaying sensor values can be run up with "python3 gh_io_dispatcher.py"
 
+Works on Raspberry Pi with simulated or real sensors.  Works in Windows with simulated sensors only (for faster development of GUI)
+
 # Software
 
 ## SW Architectural Overview
