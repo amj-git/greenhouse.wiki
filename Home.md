@@ -35,7 +35,7 @@ A local copy of the last "N" parameter outputs is kept in the "IO Buffer".  It i
 ### gh_main process
 gh_main starts up as a kivy app.  This app creates a gh_io_dispatcher object, which inherits from (and starts) a gh_db object.
 
-gh_db is called so as one of it's jobs is saving data to a file ("database") for record keeping.  It also provides an interface to the file to allow previous records to be read.  gh_db logs new data in the database and passes it on to the app.  _Note the database functionality is not yet implemented_.
+gh_db is called so as one of it's jobs is saving data to a file ("database") for record keeping.  It also provides an interface to the file to allow previous records to be read.  gh_db logs new data in the database and passes it on to the app.  The actual database access is implemented by [gh_db_manager](https://github.com/amj-git/greenhouse/wiki/Database).
 
 gh_io_dispatcher runs a kivy clock which periodically polls the queue gh_ev_q for events from the IO.  This dispatches events which can be picked up by the rest of the GUI.
 
