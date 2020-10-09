@@ -62,4 +62,5 @@ Kivy Widgets used in app
 |[gh_io_status_grid](https://github.com/amj-git/greenhouse/wiki/gh_io_status_grid)|Table to display live data received from gh_io|
 
 # Hardware
-To be written
+
+[Hardware Pinout](https://github.com/amj-git/greenhouse/wiki/pinout)
