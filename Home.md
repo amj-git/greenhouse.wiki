@@ -4,9 +4,17 @@ Greenhouse temperature logger and control system.  Kivy GUI.  For Raspberry Pi H
 Fully functional including logging of all sensors, control of sprinkler, heater and grow lighting.
 Basic web server in place, including live monitoring of status and access to historic data via a graph.  HTTP access only (no HTTPS yet).
 
-First start the pigpio daemon with "sudo pigpiod" then run it with "python3 gh_gui.py"
-
 Works on Raspberry Pi with simulated or real sensors.  Works in Windows with simulated sensors only (for faster development of GUI)
+
+## Installation
+
+Tested on RPI 3b.
+
+Dependencies: Kivy, Flask (included with noobs).
+
+Copy the project into a folder on the pi.
+
+First start the pigpio daemon with "sudo pigpiod" then run the program with "python3 gh_gui.py"
 
 # Software
 
